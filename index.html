@@ -1,58 +1,48 @@
-
+```html
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#102c46">
-  <meta name="description" content="Busca Promo: encontre ofertas e compare preços.">
+  <meta name="theme-color" content="#102b50">
+  <meta name="description" content="Busque produtos em várias lojas e compare preços no Busca Promo.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=230">
+  <link rel="stylesheet" href="styles.css">
   <title>Busca Promo</title>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap head">
-    <a class="brand" href="./">
+    <div class="brand">
       <span class="logo">BP</span>
-      <span class="brand-text">
-        <strong>Busca Promo</strong>
-        <small>Pesquise. Compare. Economize.</small>
-      </span>
-    </a>
-
-    <form id="searchForm" class="header-search">
-      <input
-        id="product"
-        type="search"
-        placeholder="O que você está procurando?"
-        aria-label="Nome do produto"
-        required
-      >
-      <button type="submit" class="search-button">PESQUISAR</button>
-    </form>
+      <div>
+        <h1>Busca Promo</h1>
+        <p>Pesquise. Compare. Economize.</p>
+      </div>
+    </div>
 
     <span class="version">Versão 2.3</span>
+
+    <form id="searchForm" class="header-search">
+      <input id="product" type="search"
+        placeholder="O que você está procurando hoje?"
+        aria-label="Nome do produto" required>
+      <button type="submit">Pesquisar</button>
+    </form>
   </div>
 </header>
 
 <main class="wrap">
 
   <section class="intro">
-    <span class="intro-tag">OFERTAS E COMPARAÇÃO DE PREÇOS</span>
-    <h1>Encontre o melhor preço!</h1>
-    <p>Pesquise produtos, compare ofertas e descubra onde economizar.</p>
+    <h2>Encontre as melhores ofertas!</h2>
+    <p>Compare preços, descubra promoções e economize nas suas compras.</p>
   </section>
 
-  <section class="panel search-settings">
-    <div class="section-title">
-      <div>
-        <h2>Personalize sua pesquisa</h2>
-        <p class="muted">Escolha como deseja encontrar suas ofertas.</p>
-      </div>
-    </div>
+  <section class="panel search-panel">
+    <h2>Refine sua pesquisa</h2>
 
     <div class="row">
       <div class="grow">
@@ -75,58 +65,47 @@
 
     <div class="actions">
       <button type="button" class="btn secondary" id="selectAll">
-        Selecionar todas as lojas
+        Selecionar todas
       </button>
     </div>
 
     <p class="note">
-      Os preços e a disponibilidade são informados pelas próprias lojas.
-      Confira frete, vendedor e condições antes de comprar.
+      Selecione as lojas onde deseja pesquisar. Os preços e a disponibilidade
+      são informados pelas próprias lojas.
     </p>
   </section>
 
-  <section class="panel results-panel" id="resultsPanel" hidden>
-    <div class="section-title">
-      <div>
-        <span class="intro-tag">RESULTADOS DA PESQUISA</span>
-        <h2>Ofertas encontradas</h2>
-      </div>
-    </div>
-
+  <section class="panel offers-panel" id="resultsPanel" hidden>
+    <h2>Ofertas encontradas</h2>
     <p id="resultSummary"></p>
 
     <section class="ml-results" aria-live="polite">
       <h3>Ofertas do Mercado Livre</h3>
       <p id="mlStatus" class="note">
-        Ao pesquisar, o Busca Promo tentará consultar anúncios do Mercado Livre.
+        Os anúncios encontrados aparecerão aqui.
       </p>
       <div id="mlResults" class="ml-result-list"></div>
     </section>
 
-    <section class="other-stores">
-      <h3>Pesquisar também em outras lojas</h3>
-      <div id="resultLinks" class="result-list"></div>
-    </section>
+    <h3>Pesquisar em outras lojas</h3>
+    <div id="resultLinks" class="result-list"></div>
 
     <p class="note">
-      Compare o mesmo modelo, tamanho, capacidade e condições de entrega.
-      O menor preço anunciado nem sempre é o menor preço final.
+      Confira sempre o frete, o vendedor e as condições de pagamento antes de comprar.
     </p>
   </section>
 
   <section class="panel" id="comparePanel">
-    <div class="section-title">
-      <div>
-        <span class="intro-tag">COMPARE E ECONOMIZE</span>
-        <h2>Comparador de preços</h2>
-        <p class="muted">Registre os preços encontrados e compare produto + frete.</p>
-      </div>
-    </div>
+    <h2>Comparador de preços</h2>
+    <p class="muted">
+      Registre os preços encontrados. O Busca Promo soma produto e frete
+      para destacar o menor valor total.
+    </p>
 
     <form id="compareForm" class="compare-form">
       <div class="grow">
         <label for="compareProduct">Produto</label>
-        <input id="compareProduct" required placeholder="Ex.: Smart TV Samsung 50 polegadas">
+        <input id="compareProduct" required placeholder="Nome do produto">
       </div>
 
       <div class="grow">
@@ -183,13 +162,8 @@
   </section>
 
   <section class="panel">
-    <div class="section-title">
-      <div>
-        <span class="intro-tag">SEUS PRODUTOS</span>
-        <h2>Lista de desejos</h2>
-        <p class="muted">Guarde produtos e o preço que gostaria de pagar.</p>
-      </div>
-    </div>
+    <h2>Lista de desejos</h2>
+    <p class="muted">Guarde produtos e o preço que gostaria de pagar.</p>
 
     <form id="watchForm" class="watch-form">
       <div class="grow">
@@ -210,9 +184,10 @@
 
   <section class="panel reminder">
     <div>
-      <span class="intro-tag">AVISOS</span>
       <h2>Notificações e lembretes</h2>
-      <p class="muted">Permita notificações locais do Busca Promo.</p>
+      <p class="muted">
+        Permita notificações para receber lembretes locais do Busca Promo.
+      </p>
     </div>
 
     <button id="notifyBtn" class="btn secondary" type="button">
@@ -221,13 +196,11 @@
 
     <p class="note full">
       Esta versão não monitora preços em segundo plano nem detecta quedas automaticamente.
-      Os lembretes dependem do navegador e das permissões do dispositivo.
     </p>
   </section>
 
   <footer>
-    <strong>Busca Promo</strong>
-    <span>Pesquise. Compare. Economize.</span>
+    Busca Promo · Pesquise. Compare. Economize.
   </footer>
 
 </main>
@@ -237,3 +210,4 @@
 
 </body>
 </html>
+```
