@@ -208,7 +208,7 @@
   ? `Publicado na loja em ${new Date(item.published + "T00:00:00").toLocaleDateString("pt-BR")}`
   : "Data de publicação não informada";
     updated.textContent = dateLabel(item.createdAt);
-    info.append(payment, delivery,published, updated);
+    info.append(payment, delivery, updated);
 
     if (item.link) {
       const link = document.createElement("a");
@@ -292,8 +292,8 @@
     const items = readOffers();
     items.push({
       id: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
-      name, store, image, price, oldPrice, shipping, shippingInfo,
-      payment, delivery,published, link, createdAt: new Date().toISOString()
+      name, store, price, oldPrice, shipping, shippingInfo,
+      payment, delivery, createdAt: new Date().toISOString()
     });
     saveOffers(items);
     event.target.reset();
