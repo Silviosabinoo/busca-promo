@@ -138,9 +138,13 @@
   <label for="offerPix">Preço no Pix (R$)</label>
   <input id="offerPix" type="number" min="0" step="0.01" placeholder="Ex.: 1500">
 </div>
-<div class="grow">
-  <label for="offerInstallment">Preço parcelado</label>
-  <input id="offerInstallment" placeholder="Ex.: 10x de R$ 165">
+<div class="price-field">
+  <label for="offerInstallmentCount">Quantidade de parcelas</label>
+  <input id="offerInstallmentCount" type="number" min="1" step="1" placeholder="Ex.: 10">
+</div>
+<div class="price-field">
+  <label for="offerInstallmentValue">Valor de cada parcela (R$)</label>
+  <input id="offerInstallmentValue" type="number" min="0.01" step="0.01" placeholder="Ex.: 165">
 </div>
       <div class="grow"><label for="offerLink">Link da oferta (opcional)</label><input id="offerLink" type="url" placeholder="https://..."></div>
       <button class="btn primary" type="submit">Cadastrar oferta</button>
@@ -197,7 +201,15 @@
 pix.textContent = `Preço no Pix: ${item.pix > 0 ? money(item.pix) : "Não informado"}`;
 
 const installment = document.createElement("small");
-installment.textContent = `Parcelamento: ${item.installment || "Não informado"}`;
+
+if (item.installmentCount > 0 && item.installmentValue > 0) {
+  const totalInstallment = item.installmentCount * item.installmentValue;
+
+  installment.textContent =
+    `Parcelamento: ${item.installmentCount}x de ${money(item.installmentValue)} — Total: ${money(totalInstallment)}`;
+} else {
+  installment.textContent = "Parcelamento: Não informado";
+}
 
 const updated = document.createElement("small");
     updated.textContent = dateLabel(item.createdAt);
@@ -266,7 +278,7 @@ const updated = document.createElement("small");
     const price = Number($("offerPrice").value);
     const shipping = Number($("offerShipping").value);
     const shippingInfo = $("offerShippingInfo").value;const pix = Number($("offerPix").value) || 0;
-const installment = $("offerInstallment").value.trim();
+    const installmentCount = Number($("offerInstallmentCount").value) || 0;
     const link = $("offerLink").value.trim();
 
     if (!name || !Number.isFinite(price) || price <= 0 ||
@@ -278,7 +290,7 @@ const installment = $("offerInstallment").value.trim();
     items.push({
       id: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
       name, store, price, shipping, shippingInfo,
-      pix, installment, link, createdAt: new Date().toISOString()
+      pix, installmentCount, installmentValue, link, createdAt: new Date().toISOString()
     });
     saveOffers(items);
     event.target.reset();
