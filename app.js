@@ -176,7 +176,7 @@
     info.className = "ml-info";
     const title = document.createElement("strong");
     title.textContent = `${isRanked ? `${rank}º lugar · ` : ""}${item.name}`;
-    const store = document.createElement("small"); store.textContent = `Loja: ${item.store}`;
+    const store = document.createElement("small"); store.textContent = `Loja: ${item.store || "Loja não informada"}`;
     const price = document.createElement("strong"); price.textContent = `Preço: ${money(item.price)}`;
     const shipping = document.createElement("small");
     shipping.textContent = item.shippingInfo === "Frete a consultar"
