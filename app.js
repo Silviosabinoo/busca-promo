@@ -193,11 +193,15 @@
       total.textContent = `TOTAL: ${money(Number(item.price) + Number(item.shipping))}`;
       info.append(total);
     }
-    const payment = document.createElement("small");
-    payment.textContent = `Pagamento: ${item.payment || "Condição não informada"}`;
-    const updated = document.createElement("small");
+    const pix = document.createElement("small");
+pix.textContent = `Preço no Pix: ${item.pix > 0 ? money(item.pix) : "Não informado"}`;
+
+const installment = document.createElement("small");
+installment.textContent = `Parcelamento: ${item.installment || "Não informado"}`;
+
+const updated = document.createElement("small");
     updated.textContent = dateLabel(item.createdAt);
-    info.append(payment, updated);
+    info.append(pix, installment, updated);
 
     if (item.link) {
       const link = document.createElement("a");
