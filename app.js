@@ -198,7 +198,13 @@
       info.append(total);
     }
     const pix = document.createElement("small");
-pix.textContent = `Preço no Pix: ${item.pix > 0 ? money(item.pix) : "Não informado"}`;
+pix.textContent = item.pix > 0
+  ? `Preço no Pix: ${money(item.pix)}${
+      item.shippingInfo !== "Frete a consultar"
+        ? ` — Total com frete: ${money(item.pix + Number(item.shipping))}`
+        : ""
+    }`
+  : "Preço no Pix: Não informado";
 
 const installment = document.createElement("small");
 
