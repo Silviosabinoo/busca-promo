@@ -1,111 +1,239 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#155eef">
-  <meta name="description" content="Busque produtos em várias lojas e compare os preços.">
+  <meta name="theme-color" content="#102c46">
+  <meta name="description" content="Busca Promo: encontre ofertas e compare preços.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=230">
   <title>Busca Promo</title>
 </head>
 <body>
+
 <header class="top">
   <div class="wrap head">
-    <div class="brand"><span class="logo">BP</span><div><h1>Busca Promo</h1><p>Pesquise. Compare. Economize.</p></div></div>
-    <span class="version">Versão 2.2</span>
+    <a class="brand" href="./">
+      <span class="logo">BP</span>
+      <span class="brand-text">
+        <strong>Busca Promo</strong>
+        <small>Pesquise. Compare. Economize.</small>
+      </span>
+    </a>
+
+    <form id="searchForm" class="header-search">
+      <input
+        id="product"
+        type="search"
+        placeholder="O que você está procurando?"
+        aria-label="Nome do produto"
+        required
+      >
+      <button type="submit" class="search-button">PESQUISAR</button>
+    </form>
+
+    <span class="version">Versão 2.3</span>
   </div>
 </header>
+
 <main class="wrap">
+
   <section class="intro">
-    <h2>Compare ofertas em várias lojas</h2>
-    <p>Faça uma pesquisa única e abra os resultados das lojas escolhidas para comparar os preços.</p>
+    <span class="intro-tag">OFERTAS E COMPARAÇÃO DE PREÇOS</span>
+    <h1>Encontre o melhor preço!</h1>
+    <p>Pesquise produtos, compare ofertas e descubra onde economizar.</p>
   </section>
 
-  <section class="panel">
-    <h2>1. O que você procura?</h2>
-    <form id="searchForm">
-      <label for="product">Nome do produto</label>
-      <input id="product" type="search" placeholder="Ex.: Smart TV Samsung 50 polegadas" required>
-      <div class="row">
-        <div class="grow">
-          <label for="maxPrice">Preço máximo desejado (opcional)</label>
-          <input id="maxPrice" type="number" min="0" step="0.01" placeholder="Ex.: 1800">
-        </div>
-        <div class="grow">
-          <label for="sortHint">Tipo de pesquisa</label>
-          <select id="sortHint">
-            <option value="">Resultados gerais</option>
-            <option value="menor preço">Priorizar menor preço</option>
-            <option value="promoção desconto">Priorizar promoções</option>
-          </select>
-        </div>
+  <section class="panel search-settings">
+    <div class="section-title">
+      <div>
+        <h2>Personalize sua pesquisa</h2>
+        <p class="muted">Escolha como deseja encontrar suas ofertas.</p>
       </div>
-      <h3>2. Escolha as lojas</h3>
-      <div class="store-grid" id="storeChoices"></div>
-      <div class="actions">
-        <button type="button" class="btn secondary" id="selectAll">Selecionar todas</button>
-        <button type="submit" class="btn primary">Pesquisar nas lojas selecionadas</button>
+    </div>
+
+    <div class="row">
+      <div class="grow">
+        <label for="maxPrice">Preço máximo desejado (opcional)</label>
+        <input id="maxPrice" type="number" min="0" step="0.01" placeholder="Ex.: 1800">
       </div>
-    </form>
-    <p class="note">O Busca Promo abre as páginas de pesquisa das lojas. Os preços e a disponibilidade são informados pelas próprias lojas; confira frete, vendedor e condições antes de comprar.</p>
+
+      <div class="grow">
+        <label for="sortHint">Tipo de pesquisa</label>
+        <select id="sortHint">
+          <option value="">Resultados gerais</option>
+          <option value="menor preço">Priorizar menor preço</option>
+          <option value="promoção desconto">Priorizar promoções</option>
+        </select>
+      </div>
+    </div>
+
+    <h3>Escolha as lojas</h3>
+    <div class="store-grid" id="storeChoices"></div>
+
+    <div class="actions">
+      <button type="button" class="btn secondary" id="selectAll">
+        Selecionar todas as lojas
+      </button>
+    </div>
+
+    <p class="note">
+      Os preços e a disponibilidade são informados pelas próprias lojas.
+      Confira frete, vendedor e condições antes de comprar.
+    </p>
   </section>
 
-  <section class="panel" id="resultsPanel" hidden>
-    <h2>Resultados para comparação</h2>
+  <section class="panel results-panel" id="resultsPanel" hidden>
+    <div class="section-title">
+      <div>
+        <span class="intro-tag">RESULTADOS DA PESQUISA</span>
+        <h2>Ofertas encontradas</h2>
+      </div>
+    </div>
+
     <p id="resultSummary"></p>
+
     <section class="ml-results" aria-live="polite">
-      <h3>Busca automática no Mercado Livre</h3>
-      <p id="mlStatus" class="note">Ao pesquisar, o Busca Promo tentará consultar anúncios do Mercado Livre e ordenar pelo menor preço.</p>
+      <h3>Ofertas do Mercado Livre</h3>
+      <p id="mlStatus" class="note">
+        Ao pesquisar, o Busca Promo tentará consultar anúncios do Mercado Livre.
+      </p>
       <div id="mlResults" class="ml-result-list"></div>
     </section>
-    <h3>Pesquisar também em outras lojas</h3>
-    <div id="resultLinks" class="result-list"></div>
-    <p class="note">Dica: compare o mesmo modelo, capacidade, tamanho, cor e condições de entrega. O menor preço anunciado nem sempre é o menor preço final.</p>
+
+    <section class="other-stores">
+      <h3>Pesquisar também em outras lojas</h3>
+      <div id="resultLinks" class="result-list"></div>
+    </section>
+
+    <p class="note">
+      Compare o mesmo modelo, tamanho, capacidade e condições de entrega.
+      O menor preço anunciado nem sempre é o menor preço final.
+    </p>
   </section>
 
   <section class="panel" id="comparePanel">
-    <h2>Comparador manual de preços</h2>
-    <p class="muted">Registre os preços encontrados nas lojas. O Busca Promo soma produto + frete e destaca o menor total.</p>
+    <div class="section-title">
+      <div>
+        <span class="intro-tag">COMPARE E ECONOMIZE</span>
+        <h2>Comparador de preços</h2>
+        <p class="muted">Registre os preços encontrados e compare produto + frete.</p>
+      </div>
+    </div>
+
     <form id="compareForm" class="compare-form">
-      <div class="grow"><label for="compareProduct">Produto</label><input id="compareProduct" required placeholder="Ex.: Smart TV Samsung 50 polegadas"></div>
-      <div class="grow"><label for="compareStore">Loja</label><input id="compareStore" required placeholder="Ex.: Amazon"></div>
-      <div class="price-field"><label for="comparePrice">Preço (R$)</label><input id="comparePrice" type="number" min="0.01" step="0.01" required placeholder="1990"></div>
-      <div class="price-field"><label for="compareShipping">Frete (R$)</label><input id="compareShipping" type="number" min="0" step="0.01" value="0" required></div>
+      <div class="grow">
+        <label for="compareProduct">Produto</label>
+        <input id="compareProduct" required placeholder="Ex.: Smart TV Samsung 50 polegadas">
+      </div>
+
+      <div class="grow">
+        <label for="compareStore">Loja</label>
+        <input id="compareStore" required placeholder="Ex.: Amazon">
+      </div>
+
+      <div class="price-field">
+        <label for="comparePrice">Preço (R$)</label>
+        <input id="comparePrice" type="number" min="0.01" step="0.01" required placeholder="1990">
+      </div>
+
+      <div class="price-field">
+        <label for="compareShipping">Frete (R$)</label>
+        <input id="compareShipping" type="number" min="0" step="0.01" value="0" required>
+      </div>
+
       <button class="btn primary" type="submit">Adicionar preço</button>
     </form>
+
     <div class="table-wrap">
       <table class="compare-table">
-        <thead><tr><th>Produto</th><th>Loja</th><th>Preço</th><th>Frete</th><th>Total</th><th>Ação</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Loja</th>
+            <th>Preço</th>
+            <th>Frete</th>
+            <th>Total</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
         <tbody id="compareRows"></tbody>
       </table>
     </div>
-    <div id="compareSummary" class="compare-summary" aria-live="polite">Nenhum preço registrado ainda.</div>
-    <p id="compareStatus" class="compare-status" role="status" aria-live="polite">Carregando comparador...</p>
-    <div class="actions"><button type="button" id="clearCompare" class="btn secondary">Limpar comparação</button></div>
-    <p class="note">Os valores são inseridos manualmente. Confira se os produtos são exatamente iguais e se o frete e as condições de pagamento correspondem à sua região.</p>
+
+    <div id="compareSummary" class="compare-summary" aria-live="polite">
+      Nenhum preço registrado ainda.
+    </div>
+
+    <p id="compareStatus" class="compare-status" role="status" aria-live="polite">
+      Carregando comparador...
+    </p>
+
+    <div class="actions">
+      <button type="button" id="clearCompare" class="btn secondary">
+        Limpar comparação
+      </button>
+    </div>
+
+    <p class="note">
+      Confira se os produtos são exatamente iguais e se o frete corresponde à sua região.
+    </p>
   </section>
 
   <section class="panel">
-    <h2>Lista de desejos</h2>
-    <p class="muted">Guarde produtos e o preço que gostaria de pagar.</p>
+    <div class="section-title">
+      <div>
+        <span class="intro-tag">SEUS PRODUTOS</span>
+        <h2>Lista de desejos</h2>
+        <p class="muted">Guarde produtos e o preço que gostaria de pagar.</p>
+      </div>
+    </div>
+
     <form id="watchForm" class="watch-form">
-      <div class="grow"><label for="watchName">Produto</label><input id="watchName" required placeholder="Ex.: Fone Bluetooth"></div>
-      <div class="price-field"><label for="watchPrice">Preço desejado (R$)</label><input id="watchPrice" type="number" min="0" step="0.01" required placeholder="250"></div>
+      <div class="grow">
+        <label for="watchName">Produto</label>
+        <input id="watchName" required placeholder="Ex.: Fone Bluetooth">
+      </div>
+
+      <div class="price-field">
+        <label for="watchPrice">Preço desejado (R$)</label>
+        <input id="watchPrice" type="number" min="0" step="0.01" required placeholder="250">
+      </div>
+
       <button class="btn primary" type="submit">Adicionar</button>
     </form>
+
     <div id="watchList" class="watch-list"></div>
   </section>
 
   <section class="panel reminder">
-    <div><h2>Notificações e lembretes</h2><p class="muted">Permita notificações para receber lembretes locais do Busca Promo.</p></div>
-    <button id="notifyBtn" class="btn secondary" type="button">Ativar notificações</button>
-    <p class="note full">Esta versão não monitora preços em segundo plano nem detecta quedas automaticamente. Os lembretes são locais e dependem do navegador e das permissões do dispositivo.</p>
+    <div>
+      <span class="intro-tag">AVISOS</span>
+      <h2>Notificações e lembretes</h2>
+      <p class="muted">Permita notificações locais do Busca Promo.</p>
+    </div>
+
+    <button id="notifyBtn" class="btn secondary" type="button">
+      Ativar notificações
+    </button>
+
+    <p class="note full">
+      Esta versão não monitora preços em segundo plano nem detecta quedas automaticamente.
+      Os lembretes dependem do navegador e das permissões do dispositivo.
+    </p>
   </section>
-  <footer>Busca Promo · Comparação simplificada, sem APIs de preços.</footer>
+
+  <footer>
+    <strong>Busca Promo</strong>
+    <span>Pesquise. Compare. Economize.</span>
+  </footer>
+
 </main>
-<script src="app.js?v=220"></script>
-<script src="compare.js?v=220"></script>
+
+<script src="app.js?v=230"></script>
+<script src="compare.js?v=230"></script>
+
 </body>
 </html>
