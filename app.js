@@ -202,9 +202,6 @@
     const delivery = document.createElement("small");
     delivery.textContent = `Entrega: ${item.delivery || "Prazo não informado"}`;
     const updated = document.createElement("small");
-    published.textContent = item.published
-  ? `Publicado na loja em ${new Date(item.published + "T00:00:00").toLocaleDateString("pt-BR")}`
-  : "Data de publicação não informada";
     updated.textContent = dateLabel(item.createdAt);
     info.append(payment, delivery, updated);
 
@@ -288,7 +285,7 @@
     items.push({
       id: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
       name, store, price, oldPrice, shipping, shippingInfo,
-      payment, delivery, createdAt: new Date().toISOString()
+      payment, createdAt: new Date().toISOString()
     });
     saveOffers(items);
     event.target.reset();
