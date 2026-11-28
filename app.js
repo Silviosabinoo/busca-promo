@@ -204,8 +204,11 @@
     const delivery = document.createElement("small");
     delivery.textContent = `Entrega: ${item.delivery || "Prazo não informado"}`;
     const updated = document.createElement("small");
+    published.textContent = item.published
+  ? `Publicado na loja em ${new Date(item.published + "T00:00:00").toLocaleDateString("pt-BR")}`
+  : "Data de publicação não informada";
     updated.textContent = dateLabel(item.createdAt);
-    info.append(payment, delivery, updated);
+    info.append(payment, delivery,published, updated);
 
     if (item.link) {
       const link = document.createElement("a");
