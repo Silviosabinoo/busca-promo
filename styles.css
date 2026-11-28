@@ -545,3 +545,25 @@ footer {
     width: 100%;
   }
 }
+
+/* DESTAQUE DAS MELHORES OFERTAS */
+.offers-manager #offerCards .ml-result:first-child {
+  border: 2px solid #087f5b;
+  background: #f0faf5;
+  box-shadow: 0 5px 18px #087f5b20;
+}
+
+.offers-manager #offerCards .ml-info strong:nth-of-type(3) {
+  color: #087f5b;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.offers-manager #offerCards .ml-info small {
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.offers-manager #offerCards .ml-info {
+  gap: 11px;
+}
