@@ -567,3 +567,67 @@ footer {
 .offers-manager #offerCards .ml-info {
   gap: 11px;
 }
+
+/* MELHORIA VISUAL DOS CARDS DO TOP 5 */
+.offers-manager .ml-result {
+  border: 1px solid #d5e5df;
+  border-radius: 16px;
+  padding: 18px;
+  gap: 15px;
+  box-shadow: 0 5px 16px #102b5012;
+}
+
+.offers-manager .ml-result:hover {
+  border-color: #087f5b;
+  transform: translateY(-3px);
+}
+
+.offers-manager .ml-info {
+  gap: 12px;
+}
+
+.offers-manager .ml-info strong:first-child {
+  color: #102b50;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.offers-manager .ml-info strong:not(:first-child) {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.offers-manager .ml-info small {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.offers-manager .ml-result button {
+  width: 100%;
+  min-height: 42px;
+}
+
+.offers-manager #offerCards .ml-result:first-child {
+  border: 2px solid #087f5b;
+  background: #f0faf5;
+}
+
+.offers-manager #offerCards .ml-result:first-child::before {
+  content: "MELHOR OFERTA";
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #087f5b;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+@media (max-width: 600px) {
+  .offers-manager .ml-result {
+    padding: 16px;
+  }
+}
+
