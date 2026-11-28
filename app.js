@@ -135,11 +135,6 @@
       <div class="price-field"><label for="offerShipping">Frete (R$)</label><input id="offerShipping" type="number" min="0" step="0.01" value="0" required></div>
       <div class="grow"><label for="offerShippingInfo">Situação do frete</label><select id="offerShippingInfo"><option value="Frete a consultar">Frete a consultar</option><option value="Frete grátis confirmado">Frete grátis confirmado</option><option value="Frete informado">Frete informado</option></select></div>
       <div class="grow"><label for="offerPayment">Condição de pagamento</label><input id="offerPayment" placeholder="Ex.: R$ 1.500 no Pix ou 10x de R$ 165"></div>
-      <div class="grow"><label for="offerDelivery">Prazo de entrega</label><input id="offerDelivery" placeholder="Ex.: entrega em até 5 dias úteis"></div>
-      <div class="grow">
-  <label for="offerPublished">Data de publicação do preço</label>
-  <input id="offerPublished" type="date">
-</div>
       <div class="grow"><label for="offerLink">Link da oferta (opcional)</label><input id="offerLink" type="url" placeholder="https://..."></div>
       <button class="btn primary" type="submit">Cadastrar oferta</button>
     </form>
