@@ -317,8 +317,10 @@ const updated = document.createElement("small");
     const store = $("offerStore").value;
     const price = Number($("offerPrice").value);
     const shipping = Number($("offerShipping").value);
-    const shippingInfo = $("offerShippingInfo").value;const pix = Number($("offerPix").value) || 0;
+    const shippingInfo = $("offerShippingInfo").value;
+    const pix = Number($("offerPix").value) || 0;
     const installmentCount = Number($("offerInstallmentCount").value) || 0;
+    const installmentValue = Number($("offerInstallmentValue").value) || 0;
     const link = $("offerLink").value.trim();
 
     if (!name || !Number.isFinite(price) || price <= 0 ||
