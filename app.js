@@ -90,11 +90,6 @@
     $("resultSummary").textContent =
       `Pesquisas preparadas para "${product}".`;
 
-    $("mlStatus").textContent =
-      "A pesquisa automática por API está desativada. Cadastre abaixo as ofertas encontradas nas lojas.";
-
-    $("mlResults").replaceChildren();
-
     $("resultsPanel").hidden = false;
     $("resultsPanel").scrollIntoView({
       behavior: "smooth",
@@ -107,7 +102,16 @@
 
   function readOffers() {
     try {
-      return JSON.parse(localStorage.getItem(OFFER_KEY) || "[]");
+      const items = JSON.parse(localStorage.getItem(OFFER_KEY) || "[]");
+      let changed = false;
+      items.forEach((item, index) => {
+        if (!item.id) {
+          item.id = `migrated-${Date.now()}-${index}`;
+          changed = true;
+        }
+      });
+      if (changed) localStorage.setItem(OFFER_KEY, JSON.stringify(items));
+      return items;
     } catch {
       return [];
     }
@@ -121,204 +125,142 @@
   // CRIA A ÁREA DE CADASTRO E CARDS
   const offersPanel = document.createElement("section");
   offersPanel.className = "panel offers-manager";
-
   offersPanel.innerHTML = `
     <h2>Cadastro de ofertas</h2>
-    <p class="muted">
-      Registre ofertas encontradas nas lojas e organize os melhores preços.
-    </p>
-
+    <p class="muted">Cadastre ofertas encontradas nas lojas. O Busca Promo destaca as cinco menores ofertas com preço e frete confirmados.</p>
     <form id="offerForm" class="compare-form">
-      <div class="grow">
-        <label for="offerName">Nome do produto</label>
-        <input id="offerName" required placeholder="Ex.: Smart TV Samsung 50">
-      </div>
-
-      <div class="grow">
-        <label for="offerStore">Loja</label>
-        <select id="offerStore" required>
-          <option value="">Escolha a loja</option>
-          ${stores.map(s => `<option value="${s.name}">${s.name}</option>`).join("")}
-          <option value="Outra loja">Outra loja</option>
-        </select>
-      </div>
-
-      <div class="grow">
-        <label for="offerImage">Link da foto (opcional)</label>
-        <input id="offerImage" type="url" placeholder="https://...">
-      </div>
-
-      <div class="price-field">
-        <label for="offerPrice">Preço atual (R$)</label>
-        <input id="offerPrice" type="number" min="0.01" step="0.01" required placeholder="1500">
-      </div>
-
-      <div class="price-field">
-        <label for="offerOldPrice">Preço anterior (R$)</label>
-        <input id="offerOldPrice" type="number" min="0" step="0.01" placeholder="1800">
-      </div>
-
-      <div class="price-field">
-        <label for="offerShipping">Frete (R$)</label>
-        <input id="offerShipping" type="number" min="0" step="0.01" value="0" required>
-      </div>
-
-      <div class="grow">
-        <label for="offerShippingInfo">Informação do frete</label>
-        <select id="offerShippingInfo">
-          <option value="Frete a consultar">Frete a consultar</option>
-          <option value="Frete grátis confirmado">Frete grátis confirmado</option>
-          <option value="Frete informado">Frete informado</option>
-        </select>
-      </div>
-
-      <div class="grow">
-        <label for="offerLink">Link da oferta (opcional)</label>
-        <input id="offerLink" type="url" placeholder="https://...">
-      </div>
-
-      <button class="btn primary" type="submit">
-        Cadastrar oferta
-      </button>
+      <div class="grow"><label for="offerName">Nome do produto</label><input id="offerName" required placeholder="Ex.: Smart TV Samsung 50"></div>
+      <div class="grow"><label for="offerStore">Loja</label><select id="offerStore" required><option value="">Escolha a loja</option>${stores.map(s => `<option value="${s.name}">${s.name}</option>`).join("")}<option value="Outra loja">Outra loja</option></select></div>
+      <div class="grow"><label for="offerImage">Link da foto (opcional)</label><input id="offerImage" type="url" placeholder="https://..."></div>
+      <div class="price-field"><label for="offerPrice">Preço atual (R$)</label><input id="offerPrice" type="number" min="0.01" step="0.01" required placeholder="1500"></div>
+      <div class="price-field"><label for="offerOldPrice">Preço anterior (R$)</label><input id="offerOldPrice" type="number" min="0" step="0.01" placeholder="1800"></div>
+      <div class="price-field"><label for="offerShipping">Frete (R$)</label><input id="offerShipping" type="number" min="0" step="0.01" value="0" required></div>
+      <div class="grow"><label for="offerShippingInfo">Situação do frete</label><select id="offerShippingInfo"><option value="Frete a consultar">Frete a consultar</option><option value="Frete grátis confirmado">Frete grátis confirmado</option><option value="Frete informado">Frete informado</option></select></div>
+      <div class="grow"><label for="offerPayment">Condição de pagamento</label><input id="offerPayment" placeholder="Ex.: R$ 1.500 no Pix ou 10x de R$ 165"></div>
+      <div class="grow"><label for="offerDelivery">Prazo de entrega</label><input id="offerDelivery" placeholder="Ex.: entrega em até 5 dias úteis"></div>
+      <div class="grow"><label for="offerLink">Link da oferta (opcional)</label><input id="offerLink" type="url" placeholder="https://..."></div>
+      <button class="btn primary" type="submit">Cadastrar oferta</button>
     </form>
-
-    <h3>Ofertas cadastradas</h3>
-
+    <h3>As cinco melhores ofertas</h3>
+    <p class="note">Ordenadas pelo menor preço total confirmado (produto + frete).</p>
     <div id="offerCards" class="ml-result-list"></div>
-
-    <p class="note">
-      Os dados são cadastrados manualmente e ficam salvos neste navegador.
-      O desconto é calculado quando você informa o preço anterior.
-    </p>
+    <h3>Ofertas com frete a consultar</h3>
+    <div id="incompleteOfferCards" class="ml-result-list"></div>
+    <p class="note">Os dados são cadastrados manualmente e ficam salvos neste navegador. Confira as condições diretamente na loja antes de comprar.</p>
   `;
 
-  const comparePanel = $("comparePanel");
-  comparePanel.parentNode.insertBefore(offersPanel, comparePanel);
+  const watchPanel = $("watchForm").closest(".panel");
+  watchPanel.parentNode.insertBefore(offersPanel, watchPanel);
 
-  // FORMATA MOEDA
   function money(value) {
-    return Number(value).toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL"
-    });
+    return Number(value).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   }
 
-  // MONTA OS CARDS
+  function dateLabel(value) {
+    if (!value) return "Data de cadastro não disponível";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "Data de cadastro não disponível" :
+      `Cadastrado em ${date.toLocaleDateString("pt-BR")}`;
+  }
+
+  function makeOfferCard(item, isRanked, rank) {
+    const card = document.createElement("article");
+    card.className = "ml-result";
+    if (item.image) {
+      const img = document.createElement("img");
+      img.src = item.image; img.alt = item.name; img.loading = "lazy";
+      img.onerror = () => img.remove();
+      card.append(img);
+    }
+    const info = document.createElement("div");
+    info.className = "ml-info";
+    const title = document.createElement("strong");
+    title.textContent = `${isRanked ? `${rank}º lugar · ` : ""}${item.name}`;
+    const store = document.createElement("small"); store.textContent = `Loja: ${item.store}`;
+    const price = document.createElement("strong"); price.textContent = `Preço: ${money(item.price)}`;
+    const shipping = document.createElement("small");
+    shipping.textContent = item.shippingInfo === "Frete a consultar"
+      ? "Frete: a consultar — total ainda não confirmado"
+      : `${item.shippingInfo}: ${money(item.shipping)}`;
+    info.append(title, store, price, shipping);
+
+    if (item.shippingInfo !== "Frete a consultar") {
+      const total = document.createElement("strong");
+      total.textContent = `TOTAL: ${money(Number(item.price) + Number(item.shipping))}`;
+      info.append(total);
+    }
+    if (Number(item.oldPrice) > Number(item.price)) {
+      const discount = document.createElement("span");
+      discount.className = "offer-discount";
+      discount.textContent = `${Math.round((1 - Number(item.price) / Number(item.oldPrice)) * 100)}% de desconto sobre o preço anterior`;
+      info.append(discount);
+    }
+    const payment = document.createElement("small");
+    payment.textContent = `Pagamento: ${item.payment || "Condição não informada"}`;
+    const delivery = document.createElement("small");
+    delivery.textContent = `Entrega: ${item.delivery || "Prazo não informado"}`;
+    const updated = document.createElement("small");
+    updated.textContent = dateLabel(item.createdAt);
+    info.append(payment, delivery, updated);
+
+    if (item.link) {
+      const link = document.createElement("a");
+      link.href = item.link; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = "Ver oferta na loja ↗"; info.append(link);
+    }
+    const remove = document.createElement("button");
+    remove.className = "btn secondary"; remove.type = "button"; remove.textContent = "Excluir oferta";
+    remove.addEventListener("click", () => {
+      saveOffers(readOffers().filter(entry => entry.id !== item.id));
+    });
+    card.append(info, remove);
+    return card;
+  }
+
   function renderOffers() {
-    const root = $("offerCards");
-    root.replaceChildren();
+    const rankedRoot = $("offerCards");
+    const incompleteRoot = $("incompleteOfferCards");
+    rankedRoot.replaceChildren();
+    incompleteRoot.replaceChildren();
 
-    const items = readOffers();
+    const items = readOffers().map(item => ({
+      ...item,
+      shippingInfo: item.shippingInfo || "Frete a consultar"
+    }));
+    const confirmed = items
+      .filter(item => item.shippingInfo !== "Frete a consultar" &&
+        Number.isFinite(Number(item.price)) && Number.isFinite(Number(item.shipping)))
+      .sort((a, b) => (Number(a.price) + Number(a.shipping)) - (Number(b.price) + Number(b.shipping)))
+      .slice(0, 5);
+    const incomplete = items.filter(item => item.shippingInfo === "Frete a consultar");
 
-    if (!items.length) {
+    if (!confirmed.length) {
       const empty = document.createElement("p");
       empty.className = "muted";
-      empty.textContent = "Nenhuma oferta cadastrada ainda.";
-      root.append(empty);
-      return;
+      empty.textContent = "Ainda não há ofertas com frete confirmado para formar o ranking.";
+      rankedRoot.append(empty);
+    } else {
+      confirmed.forEach((item, index) => rankedRoot.append(makeOfferCard(item, true, index + 1)));
     }
-
-    items.sort((a, b) =>
-      (Number(a.price) + Number(a.shipping)) -
-      (Number(b.price) + Number(b.shipping))
-    );
-
-    items.forEach((item, index) => {
-      const card = document.createElement("article");
-      card.className = "ml-result";
-
-      if (item.image) {
-        const img = document.createElement("img");
-        img.src = item.image;
-        img.alt = item.name;
-        img.loading = "lazy";
-        img.onerror = () => img.remove();
-        card.append(img);
-      }
-
-      const info = document.createElement("div");
-      info.className = "ml-info";
-
-      const title = document.createElement("strong");
-      title.textContent = item.name;
-
-      const store = document.createElement("small");
-      store.textContent = item.store;
-
-      const price = document.createElement("strong");
-      price.textContent = money(item.price);
-
-      const total = document.createElement("small");
-      total.textContent =
-        `Total com frete: ${money(Number(item.price) + Number(item.shipping))}`;
-
-      const shipping = document.createElement("small");
-      shipping.textContent =
-        `${item.shippingInfo}: ${money(item.shipping)}`;
-
-      info.append(title, store, price);
-
-      if (Number(item.oldPrice) > Number(item.price)) {
-        const discount = document.createElement("span");
-        discount.className = "offer-discount";
-
-        const percent = Math.round(
-          (1 - Number(item.price) / Number(item.oldPrice)) * 100
-        );
-
-        discount.textContent = `${percent}% de desconto`;
-        info.append(discount);
-      }
-
-      info.append(total, shipping);
-
-      if (item.link) {
-        const link = document.createElement("a");
-        link.href = item.link;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Ver oferta na loja ↗";
-        info.append(link);
-      }
-
-      const useButton = document.createElement("button");
-      useButton.className = "btn primary";
-      useButton.type = "button";
-      useButton.textContent = "Comparar este preço";
-
-      useButton.addEventListener("click", () => {
-        $("compareProduct").value = item.name;
-        $("compareStore").value = item.store;
-        $("comparePrice").value = item.price;
-        $("compareShipping").value = item.shipping;
-
-        $("comparePanel").scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-
-        $("compareProduct").focus();
-      });
-
-      const removeButton = document.createElement("button");
-      removeButton.className = "btn secondary";
-      removeButton.type = "button";
-      removeButton.textContent = "Excluir oferta";
-
-      removeButton.addEventListener("click", () => {
-        const current = readOffers();
-        current.splice(index, 1);
-        saveOffers(current);
-      });
-
-      card.append(info, useButton, removeButton);
-      root.append(card);
-    });
+    if (!incomplete.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "Nenhuma oferta aguardando consulta de frete.";
+      incompleteRoot.append(empty);
+    } else {
+      incomplete.forEach(item => incompleteRoot.append(makeOfferCard(item, false)));
+    }
+    const remaining = items.filter(item => item.shippingInfo !== "Frete a consultar" && !confirmed.some(best => best.id === item.id));
+    if (remaining.length) {
+      const note = document.createElement("p");
+      note.className = "note";
+      note.textContent = `${remaining.length} outra(s) oferta(s) confirmada(s) ficaram fora das cinco primeiras.`;
+      rankedRoot.append(note);
+    }
   }
 
   $("offerForm").addEventListener("submit", event => {
     event.preventDefault();
-
     const name = $("offerName").value.trim();
     const store = $("offerStore").value;
     const image = $("offerImage").value.trim();
@@ -326,41 +268,28 @@
     const oldPrice = Number($("offerOldPrice").value) || 0;
     const shipping = Number($("offerShipping").value);
     const shippingInfo = $("offerShippingInfo").value;
+    const payment = $("offerPayment").value.trim();
+    const delivery = $("offerDelivery").value.trim();
     const link = $("offerLink").value.trim();
 
-    if (!name || !store || !Number.isFinite(price) || price <= 0) {
-      alert("Confira o nome, a loja e o preço da oferta.");
+    if (!name || !store || !Number.isFinite(price) || price <= 0 ||
+        !Number.isFinite(shipping) || shipping < 0) {
+      alert("Confira o produto, a loja, o preço e o frete.");
       return;
     }
-
-    if (!Number.isFinite(shipping) || shipping < 0) {
-      alert("Informe um valor de frete válido.");
-      return;
-    }
-
     if (oldPrice > 0 && oldPrice <= price) {
-      alert("O preço anterior deve ser maior que o preço atual para calcular desconto.");
+      alert("O preço anterior deve ser maior que o preço atual.");
       return;
     }
-
     const items = readOffers();
-
     items.push({
-      name,
-      store,
-      image,
-      price,
-      oldPrice,
-      shipping,
-      shippingInfo,
-      link,
-      createdAt: new Date().toISOString()
+      id: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
+      name, store, image, price, oldPrice, shipping, shippingInfo,
+      payment, delivery, link, createdAt: new Date().toISOString()
     });
-
     saveOffers(items);
     event.target.reset();
     $("offerShipping").value = "0";
-
     alert("Oferta cadastrada com sucesso!");
   });
 
@@ -470,4 +399,3 @@
   }
 
 })();
-```
