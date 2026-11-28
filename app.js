@@ -280,8 +280,8 @@
     const items = readOffers();
     items.push({
       id: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
-      name, store, price, oldPrice, shipping, shippingInfo,
-      payment, createdAt: new Date().toISOString()
+      name, store, price, shipping, shippingInfo,
+      payment, link, createdAt: new Date().toISOString()
     });
     saveOffers(items);
     event.target.reset();
