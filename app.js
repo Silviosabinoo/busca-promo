@@ -276,10 +276,6 @@ const shipping = Number($("offerShipping").value);
       alert("Confira o produto, a loja, o preço e o frete.");
       return;
     }
-    if (oldPrice > 0 && oldPrice <= price) {
-      alert("O preço anterior deve ser maior que o preço atual.");
-      return;
-    }
     const items = readOffers();
     items.push({
       id: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
