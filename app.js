@@ -264,12 +264,11 @@
   $("offerForm").addEventListener("submit", event => {
     event.preventDefault();
     const name = $("offerName").value.trim();
-    const store = $("offerStore").value;
-    const oldPrice = Number($("offerOldPrice").value) || 0;
-    const shipping = Number($("offerShipping").value);
+const store = $("offerStore").value;
+const price = Number($("offerPrice").value);
+const shipping = Number($("offerShipping").value);
     const shippingInfo = $("offerShippingInfo").value;
     const payment = $("offerPayment").value.trim();
-    const delivery = $("offerDelivery").value.trim();
     const link = $("offerLink").value.trim();
 
     if (!name || !Number.isFinite(price) || price <= 0 ||
