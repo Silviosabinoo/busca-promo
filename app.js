@@ -55,12 +55,46 @@
 
     const encoded = encodeURIComponent(query).replace(/%20/g, "+");
 
-    const selected = stores.filter(store => {
-      const input = choices.querySelector(
-        `input[value="${store.id}"]`
-      );
-      return input && input.checked;
-    });
+    const normalizeName = value =>
+  String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
+
+const matchingOffers = readOffers().filter(item =>
+  normalizeName(item.name) === normalizeName(product)
+);
+
+const priceByStore = new Map();
+
+matchingOffers.forEach(item => {
+  if (item.shippingInfo === "Frete a consultar") return;
+
+  const total = Number(item.price) + Number(item.shipping);
+
+  if (!Number.isFinite(total)) return;
+
+  const current = priceByStore.get(item.store);
+
+  if (current === undefined || total < current) {
+    priceByStore.set(item.store, total);
+  }
+});
+
+const selected = stores.filter(store => {
+  const input = choices.querySelector(
+    `input[value="${store.id}"]`
+  );
+  return input && input.checked;
+});
+
+selected.sort((a, b) => {
+  const priceA = priceByStore.get(a.name);
+  const priceB = priceByStore.get(b.name);
+
+  if (priceA === undefined && priceB === undefined) return 0;
+  if (priceA === undefined) return 1;
+  if (priceB === undefined) return -1;
+
+  return priceA - priceB;
+});
 
     if (!selected.length) {
       alert("Selecione pelo menos uma loja.");
