@@ -188,11 +188,9 @@
     }
     const payment = document.createElement("small");
     payment.textContent = `Pagamento: ${item.payment || "Condição não informada"}`;
-    const delivery = document.createElement("small");
-    delivery.textContent = `Entrega: ${item.delivery || "Prazo não informado"}`;
     const updated = document.createElement("small");
     updated.textContent = dateLabel(item.createdAt);
-    info.append(payment, delivery, updated);
+    info.append(payment, updated);
 
     if (item.link) {
       const link = document.createElement("a");
@@ -258,7 +256,6 @@
     const shipping = Number($("offerShipping").value);
     const shippingInfo = $("offerShippingInfo").value;
     const payment = $("offerPayment").value.trim();
-    const delivery = $("offerDelivery").value.trim();
     const link = $("offerLink").value.trim();
 
     if (!name || !Number.isFinite(price) || price <= 0 ||
