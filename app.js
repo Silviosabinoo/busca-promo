@@ -261,8 +261,8 @@
     const store = $("offerStore").value;
     const price = Number($("offerPrice").value);
     const shipping = Number($("offerShipping").value);
-    const shippingInfo = $("offerShippingInfo").value;
-    const payment = $("offerPayment").value.trim();
+    const shippingInfo = $("offerShippingInfo").value;const pix = Number($("offerPix").value) || 0;
+const installment = $("offerInstallment").value.trim();
     const link = $("offerLink").value.trim();
 
     if (!name || !Number.isFinite(price) || price <= 0 ||
@@ -274,7 +274,7 @@
     items.push({
       id: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
       name, store, price, shipping, shippingInfo,
-      payment, link, createdAt: new Date().toISOString()
+      pix, installment, link, createdAt: new Date().toISOString()
     });
     saveOffers(items);
     event.target.reset();
