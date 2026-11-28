@@ -130,7 +130,7 @@
     <p class="muted">Cadastre ofertas encontradas nas lojas. O Busca Promo destaca as cinco menores ofertas com preço e frete confirmados.</p>
     <form id="offerForm" class="compare-form">
       <div class="grow"><label for="offerName">Nome do produto</label><input id="offerName" required placeholder="Ex.: Smart TV Samsung 50"></div>
-      <div class="grow"><label for="offerStore">Loja</label><select id="offerStore" required><option value="">Escolha a loja</option>${stores.map(s => `<option value="${s.name}">${s.name}</option>`).join("")}<option value="Outra loja">Outra loja</option></select></div>
+      <div class="grow"><label for="offerStore">Loja</label><select id="offerStore"><option value="">Escolha a loja</option>${stores.map(s => `<option value="${s.name}">${s.name}</option>`).join("")}<option value="Outra loja">Outra loja</option></select></div>
       <div class="grow"><label for="offerImage">Link da foto (opcional)</label><input id="offerImage" type="url" placeholder="https://..."></div>
       <div class="price-field"><label for="offerPrice">Preço atual (R$)</label><input id="offerPrice" type="number" min="0.01" step="0.01" required placeholder="1500"></div>
       <div class="price-field"><label for="offerOldPrice">Preço anterior (R$)</label><input id="offerOldPrice" type="number" min="0" step="0.01" placeholder="1800"></div>
@@ -272,7 +272,7 @@
     const delivery = $("offerDelivery").value.trim();
     const link = $("offerLink").value.trim();
 
-    if (!name || !store || !Number.isFinite(price) || price <= 0 ||
+    if (!name || !Number.isFinite(price) || price <= 0 ||
         !Number.isFinite(shipping) || shipping < 0) {
       alert("Confira o produto, a loja, o preço e o frete.");
       return;
