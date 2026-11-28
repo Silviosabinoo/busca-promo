@@ -186,12 +186,6 @@
       total.textContent = `TOTAL: ${money(Number(item.price) + Number(item.shipping))}`;
       info.append(total);
     }
-    if (Number(item.oldPrice) > Number(item.price)) {
-      const discount = document.createElement("span");
-      discount.className = "offer-discount";
-      discount.textContent = `${Math.round((1 - Number(item.price) / Number(item.oldPrice)) * 100)}% de desconto sobre o preço anterior`;
-      info.append(discount);
-    }
     const payment = document.createElement("small");
     payment.textContent = `Pagamento: ${item.payment || "Condição não informada"}`;
     const delivery = document.createElement("small");
