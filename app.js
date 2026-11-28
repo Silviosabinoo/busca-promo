@@ -131,9 +131,7 @@
     <form id="offerForm" class="compare-form">
       <div class="grow"><label for="offerName">Nome do produto</label><input id="offerName" required placeholder="Ex.: Smart TV Samsung 50"></div>
       <div class="grow"><label for="offerStore">Loja</label><select id="offerStore"><option value="">Escolha a loja</option>${stores.map(s => `<option value="${s.name}">${s.name}</option>`).join("")}<option value="Outra loja">Outra loja</option></select></div>
-      <div class="grow"><label for="offerImage">Link da foto (opcional)</label><input id="offerImage" type="url" placeholder="https://..."></div>
       <div class="price-field"><label for="offerPrice">Preço atual (R$)</label><input id="offerPrice" type="number" min="0.01" step="0.01" required placeholder="1500"></div>
-      <div class="price-field"><label for="offerOldPrice">Preço anterior (R$)</label><input id="offerOldPrice" type="number" min="0" step="0.01" placeholder="1800"></div>
       <div class="price-field"><label for="offerShipping">Frete (R$)</label><input id="offerShipping" type="number" min="0" step="0.01" value="0" required></div>
       <div class="grow"><label for="offerShippingInfo">Situação do frete</label><select id="offerShippingInfo"><option value="Frete a consultar">Frete a consultar</option><option value="Frete grátis confirmado">Frete grátis confirmado</option><option value="Frete informado">Frete informado</option></select></div>
       <div class="grow"><label for="offerPayment">Condição de pagamento</label><input id="offerPayment" placeholder="Ex.: R$ 1.500 no Pix ou 10x de R$ 165"></div>
